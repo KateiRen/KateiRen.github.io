@@ -7,6 +7,7 @@ translation_key: my-membership-cards
 permalink: /my-membership-cards/
 categories: [ Vibe-Coding ]
 image: assets/images/2026/2026-11/my-memberships-logo.png
+featured: yes
 beforetoc: "Komplexität raus, Einfachheit First"
 ---
 
@@ -46,7 +47,7 @@ Das Prinzip: wenig Infrastruktur, lokale Datenhaltung und schneller Zugriff auf 
   <figure class="col-6 col-md-3 mb-3">
     <a href="{{ screenshot | relative_url }}">
       <img src="{{ screenshot | relative_url }}"
-           alt="My Memberships – Beispiel {{ number }}"
+           alt="My Memberships – {{ number }}"
            class="img-fluid rounded shadow"
            loading="lazy">
     </a>
@@ -56,9 +57,3 @@ Das Prinzip: wenig Infrastruktur, lokale Datenhaltung und schneller Zugriff auf 
   </figure>
   {% endfor %}
 </div>
-
-
-[![Kartenübersicht](/assets/images/2026/2026-11/my-memberships-1.jpg){: width="280" .shadow .rounded }](/assets/images/2026/2026-11/my-memberships-1.jpg)
-[![Kartenübersicht](/assets/images/2026/2026-11/my-memberships-2.jpg){: width="280" .shadow .rounded }](/assets/images/2026/2026-11/my-memberships-2.jpg)
-[![Kartenübersicht](/assets/images/2026/2026-11/my-memberships-3.jpg){: width="280" .shadow .rounded }](/assets/images/2026/2026-11/my-memberships-3.jpg)
-[![Kartenübersicht](/assets/images/2026/2026-11/my-memberships-4.jpg){: width="280" .shadow .rounded }](/assets/images/2026/2026-11/my-memberships-4.jpg)
