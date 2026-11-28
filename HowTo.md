@@ -115,7 +115,7 @@ This targets a heading such as `## Putting it together`. Duplicate headings may 
 
 This blog uses **two Markdown posts per article**, connected through shared metadata, with German URLs at the root and English equivalents under `/en/`.
 
-**Implemented:** the seven personal articles have German and English versions, article language switches, language-aware HTML, and reciprocal SEO alternate links. The 14 theme/demo posts have been removed. The homepage, topics, search, feeds, and previous/next navigation remain mixed-language; the site interface has not been fully localized.
+**Implemented:** the seven personal articles have German and English versions, article language switches, language-aware HTML, and reciprocal SEO alternate links. The 14 theme/demo posts have been removed. The German homepage at `/` and English homepage at `/en/` have a Deutsch / English selector and language-filtered featured and recent posts. Topics, search, feeds, and previous/next navigation remain mixed-language; the site interface has not been fully localized.
 
 ### Post files and URLs
 
@@ -175,6 +175,7 @@ The article layout automatically shows the available sibling language when publi
 ### Implemented language support
 
 - **Article language switch:** [_layouts/post.html](_layouts/post.html) finds published posts with the same `translation_key` and another `lang`. It shows "English" or "Deutsch" when a translation exists.
+- **Homepage language selector:** [index.html](index.html) sets `lang: de`, and [en/index.html](en/index.html) sets `lang: en`. Both use [_layouts/home.html](_layouts/home.html), which filters posts by language and marks the active selector link. The Blog navigation link opens the overview matching the current page's language.
 - **Document language:** [_layouts/default.html](_layouts/default.html) uses the page's `lang`, then an optional site `lang`, then `en`. The English fallback preserves the language of existing non-post pages and interface text. Always set `lang` explicitly on new posts.
 - **SEO:** the default layout adds reciprocal `hreflang` links, including each article's own language. Each translation retains its own canonical URL. The site's `url` is set in [_config.yml](_config.yml) so production SEO links are absolute.
 - **Legacy redirects:** English originals now live under `/en/`. Their `redirect_from` fields preserve the exact old URLs, including capitalization, through `jekyll-redirect-from`. On GitHub Pages these are generated HTML redirects, not HTTP 301 responses.
@@ -187,22 +188,22 @@ The [Gemfile](Gemfile) includes `jekyll-redirect-from` and the `kramdown-parser-
 
 ### Remaining multilingual considerations
 
-1. **Navigation and listings:** for separate browsing, add a German homepage at `/` and an English overview at `/en/`, with translated interface labels and language-filtered featured and recent posts. English article URLs do not themselves create an `/en/` overview.
+1. **Navigation and listings:** the separate homepages have localized section headings. Other shared interface labels and the site description are not yet localized.
 2. **Categories and tags:** decide whether topic listings should filter by language or show language labels. Use consistent topic identifiers across translations; translated display labels can be handled separately.
 3. **Search, feeds, and previous/next links:** decide whether these should stay mixed-language or become language-specific. Currently, they do not distinguish article languages.
 
-The current homepage uses `jekyll-paginate`. **Do not filter translations out after pagination:** this produces short or empty pages and incorrect pagination counts. Separate language listings need filtering before pagination, or can initially be unpaginated.
+The homepages list all matching posts without pagination; `paginate` is disabled in [_config.yml](_config.yml). If pagination is added later, filter by language before paginating. **Do not filter translations out after pagination:** this produces short or empty pages and incorrect pagination counts.
 
 ### Choose the browsing experience
 
 The current starting point is:
 
-- One mixed-language homepage; language labels on post cards could be added later.
+- Separate German and English homepages with a Deutsch / English selector.
 - Article-level translation switches.
 - Correct document language and translation SEO links.
-- Existing pagination unchanged.
+- All matching articles shown without pagination.
 
-For a fully bilingual experience, add separate language listings, localized navigation, and appropriate language handling for topics, search, feeds, and previous/next links. A multilingual plugin is not essential for two languages. If one is chosen, verify that the publishing build supports it before relying on it.
+For a fully bilingual experience, finish localizing shared navigation and add appropriate language handling for topics, search, feeds, and previous/next links. A multilingual plugin is not essential for two languages. If one is chosen, verify that the publishing build supports it before relying on it.
 
 **Preserve incoming links when changing URLs.** The existing English posts were moved under `/en/` with redirects from their previous root-level URLs. New German posts use distinct root-level slugs, avoiding those reserved redirect URLs.
 

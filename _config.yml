@@ -57,9 +57,7 @@ jekyll-archives:
   permalinks:
     category: '/category/:name/'
     
-# Pagination 
-paginate: 6
-paginate_path: /page:num/
+# Language homepages list all matching posts without pagination.
     
 # Other
 markdown: kramdown

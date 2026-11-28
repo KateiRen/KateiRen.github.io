@@ -1,0 +1,35 @@
+---
+layout: default
+---
+
+{% assign posts = site.posts | where: "lang", page.lang %}
+{% assign featured_posts = posts | where: "featured", true %}
+
+<nav class="mb-4" aria-label="{% if page.lang == 'de' %}Sprache{% else %}Language{% endif %}">
+    <a class="btn btn-sm {% if page.lang == 'de' %}btn-dark{% else %}btn-outline-dark{% endif %}" href="{{ '/' | relative_url }}" lang="de" hreflang="de"{% if page.lang == 'de' %} aria-current="page"{% endif %}>Deutsch</a>
+    <a class="btn btn-sm {% if page.lang == 'en' %}btn-dark{% else %}btn-outline-dark{% endif %}" href="{{ '/en/' | relative_url }}" lang="en" hreflang="en"{% if page.lang == 'en' %} aria-current="page"{% endif %}>English</a>
+</nav>
+
+{% if featured_posts.size > 0 %}
+<section class="featured-posts">
+    <div class="section-title">
+        <h2><span>{% if page.lang == 'de' %}Empfohlene Artikel{% else %}Featured{% endif %}</span></h2>
+    </div>
+    <div class="row">
+        {% for post in featured_posts %}
+            {% include featuredbox.html %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="recent-posts">
+    <div class="section-title">
+        <h2><span>{% if page.lang == 'de' %}Alle Artikel{% else %}All Stories{% endif %}</span></h2>
+    </div>
+    <div class="row listrecent">
+        {% for post in posts %}
+            {% include postbox.html %}
+        {% endfor %}
+    </div>
+</section>
